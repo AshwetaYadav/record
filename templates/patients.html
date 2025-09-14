@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% set bg_class = 'patients-bg' %}
+{% block content %}
+<h2>Patients</h2>
+<form action="{{ url_for('add_patient') }}" method="post">
+    <input name="name" placeholder="Name" required>
+    <input name="age" placeholder="Age">
+    <input name="diagnosis" placeholder="Diagnosis">
+    <button type="submit">Add Patient</button>
+</form>
+<table>
+<tr><th>ID</th><th>Name</th><th>Age</th><th>Diagnosis</th><th>Actions</th></tr>
+{% for p in patients %}
+<tr>
+  <td>{{ p.id }}</td>
+  <td>{{ p.name }}</td>
+  <td>{{ p.age }}</td>
+  <td>{{ p.diagnosis }}</td>
+  <td>
+    <a href="{{ url_for('edit_patient', id=p.id) }}">Edit</a> |
+    <a href="{{ url_for('delete_patient', id=p.id) }}" onclick="return confirm('Delete?')">Delete</a>
+  </td>
+</tr>
+{% endfor %}
+</table>
+<a href="{{ url_for('index') }}" class="home-link">Return to Home</a>
+{% endblock %}
